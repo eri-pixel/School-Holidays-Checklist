@@ -173,6 +173,28 @@
   .staff-name.fdo{
     color:#e0233d;
   }
+  .staff-name-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .status-badge{
+    font-size:10.5px;
+    font-weight:700;
+    padding:2px 9px;
+    border-radius:999px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .status-done{
+    color:#1a8f4c;
+    background:rgba(34,181,115,0.14);
+  }
+  .status-warn{
+    color:#c9820a;
+    background:rgba(255,194,58,0.18);
+  }
   .staff-count{
     font-size:12px;
     color:var(--muted);
@@ -514,10 +536,10 @@ const weeks = [
     label: "Sydney Fringe · Wildcard SFF · River Fest",
     dates: "05, 12, 19, 26 Sep",
     staff: [
-      { staff: "Amanda McKenna (Host) + Giuliana Burgos-Portugal (Assistant)", kits: [
+      { staff: "Amanda McKenna (Host) + Giuliana Burgos-Portugal (Assistant)", status: "Done", kits: [
         { name: "Silent Disco — Wildcard SFF (Rocks Square)", dates: ["05/09"], hps: [50] }
       ]},
-      { staff: "Amanda McKenna (Host) + Lucy Martin (Assistant)", kits: [
+      { staff: "Amanda McKenna (Host) + Lucy Martin (Assistant)", status: "To be rescheduled", kits: [
         { name: "Sydney Fringe Party Walk (The Rocks)", dates: ["05/09"], hps: [40] }
       ]},
       { staff: "Juju Glam (Host) + Giuliana Burgos-Portugal (Assistant)", kits: [
@@ -681,7 +703,10 @@ function renderKits(){
       staffEl.innerHTML = `
         <div class="staff-head">
           <div class="staff-head-left">
-            <span class="staff-name display${s.staff.startsWith('FDO') ? ' fdo' : ''}">${s.staff}</span>
+            <div class="staff-name-row">
+              <span class="staff-name display${s.staff.startsWith('FDO') ? ' fdo' : ''}">${s.staff}</span>
+              ${s.status ? `<span class="status-badge ${s.status === 'Done' ? 'status-done' : 'status-warn'}">${s.status}</span>` : ''}
+            </div>
           </div>
           <span class="staff-count${complete ? ' complete' : ''}">${doneCount}/${s.kits.length}${complete ? ' ✓' : ''}</span>
         </div>
@@ -691,8 +716,16 @@ function renderKits(){
           const color = kitColor(kit.name);
           let label;
           if(kit.dates){
-            const parts = kit.dates.map((d, i) => kit.hps[i] ? `${d} · <span class="hp">${kit.hps[i]}HP</span>` : d);
-            label = `${kit.name} <span class="dates-list">(${parts.join(', ')}) x ${kit.dates.length}</span>`;
+            const validHps = kit.hps.filter(h => h);
+            const allSameHp = validHps.length > 0 && validHps.every(h => h === validHps[0]);
+            let inner;
+            if(allSameHp){
+              inner = `(${kit.dates.join(', ')}) x ${kit.dates.length} · <span class="hp">${validHps[0]}HP</span>`;
+            } else {
+              const parts = kit.dates.map((d, i) => kit.hps[i] ? `${d} · <span class="hp">${kit.hps[i]}HP</span>` : d);
+              inner = `(${parts.join(', ')}) x ${kit.dates.length}`;
+            }
+            label = `${kit.name} <span class="dates-list">${inner}</span>`;
           } else {
             label = kit.hp
               ? `${kit.name} <span class="hp">| ${kit.hp} headphones</span>`
