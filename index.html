@@ -170,6 +170,9 @@
     font-weight:700;
     font-size:16px;
   }
+  .staff-name.fdo{
+    color:#e0233d;
+  }
   .staff-count{
     font-size:12px;
     color:var(--muted);
@@ -562,7 +565,7 @@ const weeks = [
     dates: "Alana + Lucy",
     staff: [
       { staff: "Alana Cook (Host) + Lucy Martin (Assistant)", kits: [
-        { name: "Neon Garden", dates: ["08/10", "09/10"], hps: [null, null] }
+        { name: "Neon Garden", dates: ["08/10", "09/10"], hps: [200, 200] }
       ]}
     ]
   },
@@ -678,7 +681,7 @@ function renderKits(){
       staffEl.innerHTML = `
         <div class="staff-head">
           <div class="staff-head-left">
-            <span class="staff-name display">${s.staff}</span>
+            <span class="staff-name display${s.staff.startsWith('FDO') ? ' fdo' : ''}">${s.staff}</span>
           </div>
           <span class="staff-count${complete ? ' complete' : ''}">${doneCount}/${s.kits.length}${complete ? ' ✓' : ''}</span>
         </div>
