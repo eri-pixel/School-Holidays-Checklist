@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>September Bookings — Disco Peeps AU</title>
+<title>Kit Checklist — Disco Peeps AU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -409,12 +409,12 @@
 <body>
 
 <div class="hero">
-  <h1>September Bookings</h1>
+  <h1>December Bookings</h1>
 </div>
 
 <header>
   <div class="titles">
-    <h1 class="display" id="pageTitle">Sept Kits</h1>
+    <h1 class="display" id="pageTitle">Kit Checklist</h1>
     <p id="pageSub">Tap a kit once it's in the bag</p>
   </div>
   <div class="ring-wrap" id="ringWrap">
@@ -431,13 +431,6 @@
 
 <div id="legendRow" class="legend">
   <div class="legend-item"><span class="dot" style="background:var(--pink)"></span>Silent disco</div>
-  <div class="legend-item"><span class="dot" style="background:var(--teal)"></span>Bubble slime</div>
-  <div class="legend-item"><span class="dot" style="background:var(--amber)"></span>LED hula hoop</div>
-  <div class="legend-item"><span class="dot" style="background:var(--green)"></span>Line dancing</div>
-  <div class="legend-item"><span class="dot" style="background:var(--blue)"></span>Time travellers</div>
-  <div class="legend-item"><span class="dot" style="background:var(--coral)"></span>Grooveletics</div>
-  <div class="legend-item"><span class="dot" style="background:var(--navy)"></span>Retro sports / Old skool</div>
-  <div class="legend-item"><span class="dot" style="background:var(--sand)"></span>Mindful art + movement</div>
 </div>
 
 <main id="kitsView">
@@ -461,134 +454,37 @@ function kitColor(name){
   return 'pink';
 }
 
-// Sept Kits — every individual kit session per staff member, across Sep Week 1,
-// Sep Week 2, and the other September bookings that fall outside the school
-// holiday weeks (weekend Sydney Fringe walks, River Fest, School Disco, etc.)
-// hp = headphones required for that specific session (null when the format
-// doesn't use headphones).
+// December Kits — every individual Silent Disco / Glow Christmas session per
+// staff member for December. hp = headphones required for that session
+// ("30-45" kept as a range where the source sheet didn't give a fixed number).
 const weeks = [
   {
-    label: "Sep Week 1",
-    dates: "28/09 – 02/10",
+    label: "December Bookings",
+    dates: "08–23 Dec — Silent Disco & Glow Christmas, QLD & NSW",
     staff: [
-      { staff: "Lisa Hanssens", kits: [
-        { name: "Silent Disco", dates: ["28/09", "01/10"], hps: [30, 100] }
+      { staff: "Hannah Indigo", kits: [
+        { name: "Silent Disco (St Ambrose's OSHC, Newmarket QLD)", dates: ["08/12"], hps: [40] },
+        { name: "Silent Disco — Glow Christmas (St Columba's School OSHC, Wilston QLD)", dates: ["16/12"], hps: [45] },
+        { name: "Silent Disco (Jabiru Runcorn Heights QLD)", dates: ["17/12"], hps: ["30-45"] }
       ]},
       { staff: "Claryse Prested", kits: [
-        { name: "Silent Disco", dates: ["28/09"], hps: [45] },
-        { name: "Bubble Slime Science Workshop", dates: ["29/09", "29/09"], hps: [null, null] },
-        { name: "Silent Disco (2hrs)", dates: ["01/10"], hps: [60] }
+        { name: "Silent Disco — Glow Christmas (St Luke's Revesby)", dates: ["16/12"], hps: [45] }
       ]},
       { staff: "Elsa J Cherlin", kits: [
-        { name: "Silent Disco", dates: ["28/09", "28/09", "29/09", "30/09", "30/09"], hps: [30, 40, 30, 45, 45] },
-        { name: "Grooveletics", dates: ["29/09"], hps: [30] },
-        { name: "Line Dancing", dates: ["01/10", "01/10"], hps: [50, 35] }
+        { name: "Silent Disco — Glow Christmas (KTOOSH Rouse Hill Anglican College)", dates: ["15/12"], hps: [35] },
+        { name: "Silent Disco — Glow Christmas (St Monica's North Parramatta)", dates: ["16/12"], hps: [45] },
+        { name: "Silent Disco — Glow Christmas (MLC OSHC, Burwood)", dates: ["16/12"], hps: [30] },
+        { name: "Silent Disco — Glow Christmas (St John XXIII, Stanhope Gardens)", dates: ["17/12"], hps: [40] },
+        { name: "Silent Disco — Glow Christmas (St Mary's, North Sydney)", dates: ["17/12"], hps: [45] },
+        { name: "Silent Disco — Glow Christmas (International Grammar OOSH, 2x45min sessions)", dates: ["18/12"], hps: [70] },
+        { name: "Silent Disco — Christmas Costume (Liverpool Vacation Care)", dates: ["22/12"], hps: [30] },
+        { name: "Silent Disco — Glow Christmas (Sunbeams OSHC TR, Warnervale)", dates: ["23/12"], hps: [55] }
+      ]},
+      { staff: "Kayla", status: "Kayla rejected — waiting if other girls can do it", kits: [
+        { name: "Silent Disco — Glow Christmas (Mater Dei Blakehurst)", dates: ["17/12"], hps: [30] }
       ]},
       { staff: "Janice Stanborough", kits: [
-        { name: "Bubble Slime Science Workshop", dates: ["28/09", "28/09", "30/09"], hps: [null, null, null] },
-        { name: "Silent Disco", dates: ["30/09"], hps: [40] }
-      ]},
-      { staff: "Mersina Khatal", kits: [
-        { name: "LED Hula Hoop", dates: ["29/09", "29/09"], hps: [null, null] }
-      ]},
-      { staff: "Amanda McKenna", kits: [
-        { name: "Silent Disco Tours", dates: ["30/09"], hps: [30] },
-        { name: "LED Hula Hoop", dates: ["01/10", "01/10"], hps: [null, null] },
-        { name: "Silent Mindful Art + Movement", dates: ["02/10"], hps: [15] }
-      ]},
-      { staff: "FDO (Waiting for date change)", kits: [
-        { name: "Silent Disco", dates: ["29/09"], hps: [70] }
-      ]}
-    ]
-  },
-  {
-    label: "Sep Week 2",
-    dates: "05/10 – 12/10",
-    staff: [
-      { staff: "Claryse Prested", kits: [
-        { name: "Time Travellers", dates: ["06/10"], hps: [35] },
-        { name: "Silent Disco", dates: ["08/10", "09/10"], hps: [40, 45] }
-      ]},
-      { staff: "Janice Stanborough", kits: [
-        { name: "Silent Disco", dates: ["07/10"], hps: [30] },
-        { name: "Retro Sports/Old Skool Games", dates: ["07/10"], hps: [null] }
-      ]},
-      { staff: "Elsa J Cherlin", kits: [
-        { name: "Time Travellers", dates: ["07/10"], hps: [40] },
-        { name: "Silent Disco Tours", dates: ["08/10"], hps: [45] },
-        { name: "Silent Disco", dates: ["06/10", "06/10", "09/10", "09/10", "12/10", "12/10"], hps: [30, 30, 30, 25, 40, 40] }
-      ]},
-      { staff: "Mersina Khatal", kits: [
-        { name: "LED Hula Hoop", dates: ["07/10"], hps: [null] }
-      ]},
-      { staff: "Amanda McKenna", kits: [
-        { name: "Bubble Slime Science Workshop", dates: ["06/10"], hps: [null] },
-        { name: "Time Travellers", dates: ["07/10"], hps: [null] },
-        { name: "Silent Disco", dates: ["08/10"], hps: [40] }
-      ]},
-      { staff: "Lisa Hanssens", kits: [
-        { name: "Silent Disco (2hrs)", dates: ["09/10"], hps: [40] },
-        { name: "Silent Disco", dates: ["09/10", "12/10"], hps: [30, 48] }
-      ]}
-    ]
-  },
-  {
-    label: "Sydney Fringe · Wildcard SFF · River Fest",
-    dates: "05, 12, 19, 26 Sep",
-    staff: [
-      { staff: "Amanda McKenna (Host) + Giuliana Burgos-Portugal (Assistant)", status: "Done", kits: [
-        { name: "Silent Disco — Wildcard SFF (Rocks Square)", dates: ["05/09"], hps: [50] }
-      ]},
-      { staff: "Amanda McKenna (Host) + Lucy Martin (Assistant)", status: "To be rescheduled", kits: [
-        { name: "Sydney Fringe Party Walk (The Rocks)", dates: ["05/09"], hps: [40] }
-      ]},
-      { staff: "Juju Glam (Host) + Giuliana Burgos-Portugal (Assistant)", kits: [
-        { name: "Sydney Fringe Party Walk (Tallowaladah Lawn, outside the MCA)", dates: ["12/09"], hps: [40] }
-      ]},
-      { staff: "Lisa Hanssens (Host) + Lucy Martin (Assistant)", kits: [
-        { name: "River Fest Party Walk (Leichhardt Skate Park)", dates: ["19/09"], hps: [50] },
-        { name: "Sydney Fringe Party Walk (Tallowaladah Lawn, outside the MCA)", dates: ["19/09"], hps: [40] }
-      ]},
-      { staff: "Alana Cook (Host) + Giuliana Burgos-Portugal (Assistant)", kits: [
-        { name: "Sydney Fringe Party Walk (Tallowaladah Lawn, outside the MCA)", dates: ["26/09"], hps: [40] }
-      ]}
-    ]
-  },
-  {
-    label: "17 Sep — Corporate Silent Disco",
-    dates: "Brisbane River Walk",
-    staff: [
-      { staff: "Hannah Indigo (Host)", kits: [
-        { name: "Corporate Silent Disco Activation (Brisbane River Walk)", dates: ["17/09"], hps: [50] }
-      ]}
-    ]
-  },
-  {
-    label: "18 Sep — School Disco",
-    dates: "St Mary's Leagues Club",
-    staff: [
-      { staff: "Elsa J Cherlin (Host)", kits: [
-        { name: "School Disco (St Mary's Leagues Club)", dates: ["18/09"], hps: [65] }
-      ]}
-    ]
-  },
-  {
-    label: "19 & 21 Sep & 10 Oct — Janice's Bookings",
-    dates: "Kids Party, School Disco & FI Private Party",
-    staff: [
-      { staff: "Janice Stanborough (Host)", kits: [
-        { name: "Kids Party — Silent Disco (Dover Heights)", dates: ["19/09"], hps: [35] },
-        { name: "Silent Disco (Albion Park High School)", dates: ["21/09"], hps: [40] },
-        { name: "FI Private Party — LED Hula Hoop (Newtown)", dates: ["10/10"], hps: [null] }
-      ]}
-    ]
-  },
-  {
-    label: "08 & 09 Oct — Neon Garden",
-    dates: "Alana + Lucy",
-    staff: [
-      { staff: "Alana Cook (Host) + Lucy Martin (Assistant)", kits: [
-        { name: "Neon Garden", dates: ["08/10", "09/10"], hps: [200, 200] }
+        { name: "Silent Disco — Glow Christmas (All Hallows, Five Dock)", dates: ["22/12"], hps: [30] }
       ]}
     ]
   }
@@ -602,7 +498,7 @@ const CELEBRATIONS = [
   "sorted — go smash it!"
 ];
 
-const STORAGE_KEY = "kit-checklist-sept-kits";
+const STORAGE_KEY = "kit-checklist-dec-kits";
 let checked = {};
 let wasComplete = {};
 const RING_CIRC = 150.8;
@@ -667,21 +563,6 @@ function renderKits(){
   const container = document.getElementById('weeksList');
   container.innerHTML = '';
   weeks.forEach((w, wi)=>{
-    if(wi === 0){
-      const groupHead = document.createElement('div');
-      groupHead.className = 'group-label display';
-      groupHead.textContent = 'School Holidays';
-      container.appendChild(groupHead);
-    }
-    if(wi === 2){
-      const divider = document.createElement('div');
-      divider.className = 'group-divider';
-      container.appendChild(divider);
-      const groupHead = document.createElement('div');
-      groupHead.className = 'group-label display';
-      groupHead.textContent = 'Other September Bookings';
-      container.appendChild(groupHead);
-    }
     const weekHead = document.createElement('div');
     weekHead.className = 'week-label display';
     weekHead.innerHTML = `${w.label} <span class="week-dates">${w.dates}</span>`;
